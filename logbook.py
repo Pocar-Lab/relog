@@ -22,9 +22,7 @@ from src.people import people
 
 
 app = Flask(__name__, static_folder='static', template_folder="pub")
-CORS(app)  # Allow requests from the HTML file opened locally
 
-app.config['SECRET_KEY'] = 'xenon-forever' # TODO change when deployed
 login_manager = LoginManager()
 login_manager.login_view = 'auth.login'
 login_manager.init_app(app)
@@ -293,6 +291,10 @@ def cal():
                            curr=curr,
                            )
 
+# Run locally for testing and development
+# DO NOT USE WHEN DEPLOYED!
 if __name__ == "__main__":
+    CORS(app)  # Allow requests from the HTML file opened locally
+    app.secret_key = 'xenon-forever'
     init_db()
     app.run(debug=True, port=5000)
