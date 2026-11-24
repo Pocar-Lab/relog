@@ -13,6 +13,10 @@ from functools import wraps
 
 
 ALLOWLIST = {}
+import re
+
+
+EMAIL_PATTERN = r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,7}"
 
 auth = Blueprint('auth', __name__)
 
@@ -99,6 +103,9 @@ def signup_post():
         return redirect(url_for('auth.signup'))
     if not user.isalpha():
         flash('Username must only contain alphabet letters')
+        return redirect(url_for('auth.signup'))
+    if not re.fullmatch(EMAIL_PATTERN, email):
+        flash('Invalid E-Mail')
         return redirect(url_for('auth.signup'))
 
     with get_db() as conn:
