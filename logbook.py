@@ -224,12 +224,21 @@ def upload_files(sec, files):
 def log(sec):
     if sec not in SECTIONS:
         abort(404)
-    name = request.form['name'].strip() # TODO validate that it is space seperated list of usernames
-    authors = f'{current_user.user} {name}' # list of authors
+    # Normalize additional authors list: remove extra spaces and commas, convert to lowercase
+    name = ' '.join(request.form['name'].strip().lower().replace(',', ' ').split())
+    authors = f'{current_user.user} {name}' # list of all authors
+
     msg = request.form['message'].strip()
     # TODO only set to now if datetime empty, otherwise error on parse exception
     # TODO if no time given replace with current time, not midnight
     date = parse_date(request.form['datetime']) or dt.datetime.now()
+
+    with get_db() as conn:
+        rows = conn.execute("SELECT user FROM people").fetchall()
+        usernames = {row[0] for row in rows}
+    for author in name.split(' '):
+        if author and author not in usernames:
+            abort(500) # TODO return nice error message and preserve log draft
 
     files = upload_files(sec, request.files.getlist("files"))
 
