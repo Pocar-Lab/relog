@@ -85,7 +85,7 @@ log-post log-note #submit {
     margin: 1em;
 }
 log-post img {
-    height: 400px;
+    width: 300px;
 }
 
 /* Highlight selected post */
