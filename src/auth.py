@@ -12,6 +12,8 @@ from enum import IntEnum
 from functools import wraps
 
 
+ALLOWLIST = {}
+
 auth = Blueprint('auth', __name__)
 
 # Strict heirarchy of increasing permissions
@@ -105,10 +107,12 @@ def signup_post():
         flash('Email address or username already exists')
         return redirect(url_for('auth.signup'))
 
+    role = Role.Member if ALLOWLIST.get(user, '') == email else Role.Pending
+
     with get_db() as conn:
         cur = conn.execute(
-            "INSERT INTO people (user, name, email, password) VALUES (?, ?, ?, ?)",
-            (user, name, email, generate_password_hash(password)),
+            "INSERT INTO people (user, name, email, password, role) VALUES (?, ?, ?, ?, ?)",
+            (user, name, email, generate_password_hash(password), role.value),
         )
 
     return redirect(url_for('auth.login'))
