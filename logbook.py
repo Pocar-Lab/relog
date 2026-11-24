@@ -224,8 +224,9 @@ def upload_files(sec, files):
 def log(sec):
     if sec not in SECTIONS:
         abort(404)
-    # Normalize additional authors list: remove extra spaces and commas, convert to lowercase
-    name = ' '.join(request.form['name'].strip().lower().replace(',', ' ').split())
+    # Normalize additional authors list:
+    # Remove extra spaces and commas, convert to lowercase, remove duplicate names
+    name = ' '.join(dict.fromkeys(request.form['name'].strip().lower().replace(',', ' ').split()))
     authors = f'{current_user.user} {name}' # list of all authors
 
     msg = request.form['message'].strip()
