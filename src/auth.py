@@ -10,13 +10,11 @@ from werkzeug.security import generate_password_hash, check_password_hash
 import sqlite3
 from enum import IntEnum
 from functools import wraps
-
-
-ALLOWLIST = {}
 import re
 
 
 EMAIL_PATTERN = r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,7}"
+ALLOWLIST = {} # DO NOT COMMIT ACTUAL LIST
 
 auth = Blueprint('auth', __name__)
 
