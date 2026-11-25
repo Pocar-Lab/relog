@@ -3,18 +3,28 @@
 {% block content %}
 
 <header>
-    <h1>Permission Denied</h1>
+    <h1>Oops...!</h1>
 </header>
 
-<main>
-    <p align='center'>
-        {% if current_user.role == Role.Pending %}
+<div align='center'>
+    {% if current_user.role == Role.Pending %}
+        <p>
             Your account is still pending.
-            Please wait for administrator approval before proceeding.
-        {% else %}
-            Your account does not have high enough clearance to view this page.
-        {% endif %}
-    </p>
+            Please wait for approval before proceeding.
+        </p>
+        <p>
+            Contact
+            <!-- TODO generalize into all admins -->
+            <a href="mailto:evanbruggen@umass.edu">Edryd van Bruggen</a>,
+            <a href="mailto:evanbruggen@umass.edu">Antoine Amy</a>, or
+            <a href="mailto:amohamed@umass.edu">Abdulrahman Morsy</a>
+            to gain access.
+        </p>
+    {% else %}
+        <p>
+            You do not have high enough clearance!
+        </p>
+    {% endif %}
 </main>
 
 {% endblock %}
