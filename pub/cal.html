@@ -3,31 +3,56 @@
 {% block content %}
 
 <header>
-    <h1>{{ title }}</h1>
+    <h1>
+        <a href='/cal?year={{prev.year}}&month={{prev.month}}'>⮜</a>
+        {{ title }}
+        <a href='/cal?year={{next.year}}&month={{next.month}}'>⮞</a>
+    </h1>
+    <a href='/cal?year={{curr.year}}&month={{curr.month}}'><button>Today</button></a>
 
-    <a href='/cal?year={{prev.year}}&month={{prev.month}}'>Back</a>
-    <a href='/cal?year={{curr.year}}&month={{curr.month}}'>Today</a>
-    <a href='/cal?year={{next.year}}&month={{next.month}}'>Forward</a>
+    <form action="/cal" method="GET" id="relog-cal-jump">
+            {% set months = ["January", "February", "March", "April", "May", "June",
+                            "July", "August", "September", "October", "November", "December"] %}
+            {% set sel_month = (request.args.month or curr.month) | int %}
+            {% set sel_year  = (request.args.year  or curr.year)  | int %}
+
+            <select id="month" name="month" required>
+                {% for m in months %}
+                    <option value="{{ loop.index }}"
+                            {% if loop.index == sel_month %}selected{% endif %}>
+                        {{ m }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <select id="year" name="year" required>
+                {% for y in range(curr.year, 2016, -1) %}
+                    <option value="{{ y }}"
+                            {% if y == sel_year %}selected{% endif %}>
+                        {{ y }}
+                    </option>
+                {% endfor %}
+            </select>
+            <!-- TODO use htmx to auto submit when changed, rm if javascript enabled -->
+            <input type="submit" value="Jump" />
+    </form>
 
 </header>
 
-<div align='center'>
+<relog-cal>
     {{ cal }}
-</div>
+</relog-cal>
 
 <style>
- table {
-     table-layout: fixed;
-     width: 100%;
- }
- table a[href] {
-     color: var(--cfg);
+ header h1 a[href] {
+     decreation:none;
      text-decoration: none;
  }
- table ul {
-     list-style-type: none; /* remove bullets */
-     padding: 0;
-     margin: 0;
+ header > a > button {
+     color: var(--cfg);
+     background: color-mix(in srgb, var(--cmed) 50%, transparent);
+     font-weight: 700;
+     font-size: 0.8em;
  }
 </style>
 

@@ -36,7 +36,7 @@ def get_section_counts(conn, year, month, sections):
 
 # TODO insert number of posts per day per sections
 def cal_gen(conn, year, month, first_weekday, sections):
-    res = '<table border="1" cellpadding="0" cellspacing="0">'
+    res = '<table>'
 
     # Header for days of week
     res += '<tr>'
@@ -53,7 +53,7 @@ def cal_gen(conn, year, month, first_weekday, sections):
         res += '<tr>'
         for day in week:
             day_disp = "&nbsp;" if day == 0 else day
-            date_str = f"{year}-{month}-{day}"
+            date_str = f"{year}-{month:02d}-{day:02d}"
             entries_html = ""
             # TODO sort by number in section
             for sec, sec_name in sections.items():
@@ -61,16 +61,16 @@ def cal_gen(conn, year, month, first_weekday, sections):
                 if num > 0:
                     entries_html += (
                         '<li>'
-                            f'<a href="/{sec}/log?before={date_str}&after={date_str}"'
-                                f'<cal-sec>{sec_name}: </cal-sec>'
-                                f'<cal-num>{num}</cal-num>'
+                            f'<a href="/{sec}/log?before={date_str}&after={date_str}">'
+                                f'<relog-cal-sec>{sec_name}: </relog-cal-sec>'
+                                f'<relog-cal-sec-num>{num}</relog-cal-sec-num>'
                             '</a>'
                         '</li>'
                     )
             res += (
                 '<td class="day">'
-                f'<cal-day-num">{day_disp}</cal-day-num>'
-                f'<cal-entries><ul>{entries_html}</ul></cal-entries>'
+                f'<relog-cal-num>{day_disp}</relog-cal-num>'
+                f'<ul>{entries_html}</ul>'
                 '</td>'
             )
 

@@ -92,3 +92,104 @@ log-post img {
 log-entry:target log-post {
     box-shadow: 0px 0px 10px 10px rgba(0,122,204,0.5);
 }
+
+/* Calendar */
+
+relog-cal {
+    max-width: 1100px;
+    margin: 0 auto;
+    border-collapse: collapse;
+}
+
+relog-cal table {
+    table-layout: fixed;
+    width: 100%;
+}
+relog-cal th,
+relog-cal td {
+    border: 1px solid var(--cemph);
+    padding: 0;
+}
+relog-cal th {
+    padding: 0.55rem 0.5rem;
+    background: var(--cmed);
+    color: var(--cfg);
+    font-weight: 600;
+    text-align: left;
+}
+relog-cal td.day {
+    height: 7rem; /* height acts as min-height on table cells */
+    padding: 0.35rem;
+    vertical-align: top;
+    text-align: left;
+    overflow: hidden;
+}
+
+relog-cal-num {
+    min-width: 1.7rem;
+    height: 1.7rem;
+    padding: 0 0.35rem;
+}
+
+relog-cal ul {
+    display: block;
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+relog-cal a[href] {
+    color: var(--cfg);
+    text-decoration: none;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.2rem 0.5rem;
+    border-left: 3px solid var(--clink);
+    border-radius: 2px 4px 4px 2px;
+}
+relog-cal a[href]:hover {
+    background: color-mix(in srgb, var(--cmed) 20%, transparent);
+}
+relog-cal a[href]:focus-visible {
+    background: color-mix(in srgb, var(--clink) 20%, transparent);
+}
+
+relog-cal-sec {
+    min-width: 0; /* lets the label shrink inside the flex row */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+relog-cal-sec-num {
+    flex: none;
+    font-weight: 700;
+}
+
+@media (max-width: 600px) {
+    relog-cal { font-size: 0.8rem; }
+    relog-cal th { padding: 0.4rem 0.25rem; font-size: 0.75rem; }
+    relog-cal td.day { height: 4.5rem; padding: 0.2rem; }
+
+    table a[href] { justify-content: center; padding: 0.15rem 0.25rem; }
+    relog-cal-sec { display: none; }
+}
+
+#relog-cal-jump {
+    display: flex;
+    flex-wrap: nowrap;    /* keep everything on one line */
+    align-items: center;
+    gap: 0.75rem;
+
+    width: fit-content;   /* shrink the box to its contents */
+    max-width: 100%;      /* but never wider than the viewport */
+    min-width: 0;
+    margin-inline: auto;  /* center on the page */
+    box-sizing: border-box;
+    text-align: center;
+    font-size: 0.8em;
+
+}
