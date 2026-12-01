@@ -3,10 +3,12 @@
 {% block content %}
 
 <header>
-    <h1>{{ title }}</h1>
-    <a href='/{{sec}}/log?before={{prev_date}}&after={{prev_date}}'>Back</a>
+    <h1>
+        <a href='/{{sec}}/log?before={{prev_date}}&after={{prev_date}}'>⮜</a>
+        {{ title }}
+        <a href='/{{sec}}/log?before={{next_date}}&after={{next_date}}'>⮞</a>
+    </h1>
     <a href='/{{sec}}/log?before={{curr_date}}&after={{curr_date}}'>Today</a>
-    <a href='/{{sec}}/log?before={{next_date}}&after={{next_date}}'>Forward</a>
 </header>
 
 <form action="/{{sec}}/log" method="GET" class="log-search">
@@ -124,5 +126,17 @@
         </log-post>
     </log-entry>
 </form>
+
+<style>
+ header h1 a[href] {
+     text-decoration: none;
+ }
+ header > a > button {
+     color: var(--cfg);
+     background: color-mix(in srgb, var(--cmed) 50%, transparent);
+     font-weight: 700;
+     font-size: 0.8em;
+ }
+</style>
 
 {% endblock %}
