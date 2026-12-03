@@ -89,6 +89,7 @@ def login_post():
 def signup():
     return render_template('signup.html', title="Signup")
 
+# TODO accept one time access token to invite user to create account
 @auth.post('/signup')
 def signup_post():
     name = request.form.get('name').strip()
