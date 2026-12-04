@@ -13,6 +13,5 @@ class ScriptNameStripper(object):
 
 app = ScriptNameStripper(app)
 if __name__ == '__main__':
-    app.secret_key = os.environ["SECRET_KEY"]
     init_db()
     WSGIServer(app).run()

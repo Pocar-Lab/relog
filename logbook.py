@@ -22,6 +22,8 @@ from src.people import people
 
 app = Flask(__name__, static_folder='static', template_folder="pub")
 
+app.secret_key = os.environ["SECRET_KEY"]
+
 login_manager = LoginManager()
 login_manager.login_view = 'auth.login'
 login_manager.init_app(app)

@@ -6,3 +6,4 @@ MarkupSafe==3.0.4
 python_dateutil==2.9.0.post0
 Werkzeug==3.1.9
 flup==1.0.3
+gunicorn==27.0.1
