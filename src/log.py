@@ -2,7 +2,7 @@
 Log posts
 """
 
-from flask import Blueprint, render_template, request, redirect, url_for, flash, abort
+from flask import Blueprint, render_template, request, redirect, url_for, flash, abort, current_app
 from flask_login import current_user
 from werkzeug.utils import secure_filename
 import datetime as dt
@@ -114,12 +114,13 @@ def upload_files(sec, files):
     # TODO put in date folder
     # TODO compress image / block files over 2MB
     # TODO error if file name contains :
+    # TODO convert HEIC to jpeg
     files_str = []
     for f in files:
         file_name = secure_filename(f.filename)
         if not file_name:
             continue
-        file_path = os.path.join(log.config['UPLOAD_FOLDER'], sec, file_name) # TODO date,
+        file_path = os.path.join(current_app.config['UPLOAD_FOLDER'], sec, file_name) # TODO date,
         os.makedirs(os.path.dirname(file_path), exist_ok=True)
         f.save(file_path)
         files_str.append(file_name)
